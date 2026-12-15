@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI File Organizer</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>🗂️ AI File Organizer</h1>
+  <p class="sub">Messy folder-a Ollama padichu organize pannum. Mudhalla preview, appuram apply.</p>
+
+  <div class="card controls">
+    <input id="folder" placeholder="Folder path  e.g. /home/me/Downloads  or  C:\Users\me\Downloads">
+    <select id="model"><option>{{ default_model }}</option></select>
+    <label><input type="checkbox" id="recursive"> Subfolders-um</label>
+    <button id="scan" class="primary">Scan</button>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <div class="card" id="results" hidden>
+    <table>
+      <thead><tr><th><input type="checkbox" id="all" checked></th><th>File</th><th>Folder</th><th>New name</th><th>Reason</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="actions">
+      <button id="apply" class="primary">Apply selected</button>
+      <button id="undo">Undo last</button>
+    </div>
+  </div>
+</div>
+<datalist id="cats">{% for c in categories %}<option value="{{ c }}">{% endfor %}</datalist>
+<script src="/static/app.js"></script>
+</body>
+</html>
